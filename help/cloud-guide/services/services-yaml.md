@@ -232,6 +232,10 @@ You cannot downgrade the service version for an installed service directly. Howe
 
 You can upgrade the installed service version by updating the service configuration in the `services.yaml` file.
 
+>[!IMPORTANT]
+>
+>On Adobe Commerce on cloud infrastructure, you cannot upgrade MariaDB directly from version 10.4 to 11.4. Upgrade from 10.4 to 10.11 first, then from 10.11 to 11.4. Use `type: mysql:10.11` for the first upgrade and `type: mysql:11.4` for the second. Wait for each deployment to complete, then [verify the service version](#service-relationships) before proceeding to the next upgrade.
+
 1. Change the [`type`](#type) value for the service in the `.magento/services.yaml` file:
 
    > Original service definition
